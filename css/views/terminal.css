@@ -1,0 +1,87 @@
+
+/* B"H - TERMINAL STYLES */
+
+#terminal-wrapper {
+    width: 100%;
+    height: 100%;
+    background-color: #0c0c0c;
+    color: #cccccc;
+    font-family: 'Fira Code', monospace;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 10px;
+}
+
+.terminal-output {
+    flex-grow: 1;
+    overflow-y: auto;
+    white-space: pre-wrap; /* B"H - Ensures \n creates new lines */
+    word-break: break-all;
+    padding-bottom: 10px;
+}
+
+.terminal-line {
+    line-height: 1.5;
+    margin-bottom: 2px;
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping for long outputs */
+}
+
+.terminal-prompt {
+    color: var(--neon-lime);
+    margin-right: 8px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.terminal-directory {
+    color: var(--neon-cyan);
+    margin-right: 8px;
+    font-weight: bold;
+}
+
+.terminal-input-line {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0; /* Input line always visible */
+}
+
+.terminal-input {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: inherit;
+    flex-grow: 1;
+    outline: none;
+    padding: 0;
+    margin: 0;
+    caret-color: var(--neon-cyan);
+}
+
+.cmd-error { color: var(--color-accent-danger); }
+.cmd-success { color: var(--neon-lime); }
+.cmd-info { color: var(--neon-cyan); }
+.cmd-warn { color: #ffae57; }
+
+/* B"H - LS Entry Styling */
+.ls-entry {
+    display: block; /* New line for every item */
+    width: 100%;
+}
+.ls-entry.is-dir {
+    font-weight: bold;
+    color: var(--neon-cyan);
+}
+.ls-entry.is-file {
+    color: var(--neon-lime);
+}
+
+.terminal-link {
+    color: var(--neon-cyan);
+    text-decoration: underline;
+    cursor: pointer;
+}
+.terminal-link:hover { color: #fff; }
